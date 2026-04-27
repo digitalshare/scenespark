@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>scenespark</title>
+    <style>
+      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f7f7f4; color: #20211f; }
+      header { padding: 18px 28px; border-bottom: 1px solid #d8d8d0; background: #ffffff; }
+      main { max-width: 1080px; margin: 0 auto; padding: 28px; }
+      h1 { margin: 0; font-size: 22px; }
+      h2 { font-size: 16px; margin-top: 28px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+      .panel { border: 1px solid #d8d8d0; border-radius: 8px; padding: 14px; background: #fff; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+      input, select, button { font: inherit; padding: 9px 10px; border-radius: 6px; border: 1px solid #bbb; }
+      button { background: #20211f; color: white; cursor: pointer; }
+      table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d8d8d0; border-radius: 8px; overflow: hidden; }
+      th, td { text-align: left; border-bottom: 1px solid #e8e8df; padding: 9px; font-size: 14px; }
+      th { background: #eeeee8; }
+      pre { white-space: pre-wrap; overflow: auto; background: #20211f; color: #f8f8f2; padding: 12px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <header><h1>scenespark Studio</h1></header>
+    <main>
+      <section class="grid">
+        <div class="panel"><strong>Projects</strong><p>CRUD API: <code>/api/projects</code></p></div>
+        <div class="panel"><strong>Characters</strong><p>CRUD API: <code>/api/characters</code></p></div>
+        <div class="panel"><strong>Backgrounds</strong><p>CRUD API: <code>/api/backgrounds</code></p></div>
+        <div class="panel"><strong>Providers</strong><p>Select models and save API keys without storing secrets in SQLite.</p></div>
+      </section>
+      <section>
+        <h2>Provider Settings</h2>
+        <table>
+          <thead>
+            <tr><th>Capability</th><th>Provider</th><th>Model</th><th>API Key</th></tr>
+          </thead>
+          <tbody id="providerRows"></tbody>
+        </table>
+        <div class="row">
+          <select id="capability"></select>
+          <select id="provider"></select>
+          <select id="model"></select>
+          <button onclick="saveProvider()">Save Provider</button>
+        </div>
+        <div class="row">
+          <select id="keyProvider"></select>
+          <input id="apiKey" type="password" placeholder="API key" />
+          <button onclick="saveKey()">Save API Key to .env</button>
+        </div>
+      </section>
+      <section>
+        <h2>Global Search</h2>
+        <input id="query" value="demo" />
+        <button onclick="runSearch('media')">Search Media</button>
+        <button onclick="runSearch('script')">Search Script</button>
+        <pre id="results">[]</pre>
+      </section>
+    </main>
+    <script>
+      let providerOptions = [];
+      const capabilities = ['llm', 'embeddings', 'tts', 'image', 'video', 'image_to_video'];
+
+      async function loadProviders() {
+        providerOptions = await (await fetch('/api/providers/options')).json();
+        const configs = await (await fetch('/api/providers/config')).json();
+        document.getElementById('providerRows').innerHTML = configs.map((item) => `
+          <tr>
+            <td>${item.capability}</td>
+            <td>${item.provider}</td>
+            <td>${item.model}</td>
+            <td>${item.requires_api_key ? (item.has_api_key ? 'configured' : `missing ${item.api_key_env}`) : 'not required'}</td>
+          </tr>
+        `).join('');
+        fillSelect('capability', capabilities);
+        fillSelect('provider', providerOptions.map((item) => item.provider));
+        fillSelect('keyProvider', providerOptions.filter((item) => item.api_key_env).map((item) => item.provider));
+        refreshModels();
+      }
+
+      function fillSelect(id, values) {
+        const select = document.getElementById(id);
+        select.innerHTML = values.map((value) => `<option value="${value}">${value}</option>`).join('');
+      }
+
+      function refreshModels() {
+        const capability = document.getElementById('capability').value;
+        const provider = document.getElementById('provider').value;
+        const option = providerOptions.find((item) => item.provider === provider);
+        fillSelect('model', option?.models?.[capability] || []);
+      }
+
+      async function saveProvider() {
+        const body = {
+          capability: document.getElementById('capability').value,
+          provider: document.getElementById('provider').value,
+          model: document.getElementById('model').value,
+          settings_json: {}
+        };
+        const res = await fetch('/api/providers/config', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        document.getElementById('results').textContent = JSON.stringify(await res.json(), null, 2);
+        await loadProviders();
+      }
+
+      async function saveKey() {
+        const body = {
+          provider: document.getElementById('keyProvider').value,
+          api_key: document.getElementById('apiKey').value
+        };
+        const res = await fetch('/api/providers/key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        document.getElementById('apiKey').value = '';
+        document.getElementById('results').textContent = JSON.stringify(data, null, 2);
+        await loadProviders();
+      }
+
+      async function runSearch(kind) {
+        const q = encodeURIComponent(document.getElementById('query').value);
+        const res = await fetch(`/api/search/${kind}?q=${q}`);
+        document.getElementById('results').textContent = JSON.stringify(await res.json(), null, 2);
+      }
+
+      document.getElementById('capability').addEventListener('change', refreshModels);
+      document.getElementById('provider').addEventListener('change', refreshModels);
+      loadProviders();
+    </script>
+  </body>
+</html>
