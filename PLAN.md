@@ -226,6 +226,9 @@ The first implementation is Python-based, with a Typer CLI for automation, a ter
 - Print clear progress, statuses, and output paths.
 - Provide CRUD and search automation commands.
 - Provide scriptable skill management commands.
+- Whenever the CLI interface changes, update this plan's CLI command inventory in the same change.
+- Regenerate public CLI artifacts after command, option, argument, or description changes:
+  `uv run scenespark docs build-public --output public/cli`.
 
 ### Terminal TUI Layer
 
@@ -341,6 +344,11 @@ The first implementation is Python-based, with a Typer CLI for automation, a ter
 scenespark init
 scenespark config
 scenespark tui
+
+scenespark docs export --format json
+scenespark docs export --format markdown
+scenespark docs export --format skill --agent codex
+scenespark docs build-public --output public/cli
 
 scenespark provider list
 scenespark provider show

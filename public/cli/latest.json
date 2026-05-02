@@ -1,0 +1,2953 @@
+{
+  "commands": [
+    {
+      "arguments": [],
+      "name": "create",
+      "operation_id": "background_create",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "name",
+          "nargs": 1,
+          "opts": [
+            "--name"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "visual_prompt",
+          "nargs": 1,
+          "opts": [
+            "--visual-prompt"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "mood_style_notes",
+          "nargs": 1,
+          "opts": [
+            "--mood-style-notes"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "notes",
+          "nargs": 1,
+          "opts": [
+            "--notes"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "background",
+        "create"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Create a global background scene.",
+      "usage": "scenespark background create --name <NAME> [--description <DESCRIPTION>] [--visual-prompt <VISUAL-PROMPT>] [--mood-style-notes <MOOD-STYLE-NOTES>] [--notes <NOTES>]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "background_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "delete",
+      "operation_id": "background_delete",
+      "options": [],
+      "path": [
+        "background",
+        "delete"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Soft-delete a global background scene.",
+      "usage": "scenespark background delete <background-id>"
+    },
+    {
+      "arguments": [],
+      "name": "list",
+      "operation_id": "background_list",
+      "options": [
+        {
+          "default": false,
+          "help": "",
+          "is_bool_flag": true,
+          "is_flag": true,
+          "kind": "option",
+          "name": "include_deleted",
+          "nargs": 1,
+          "opts": [
+            "--include-deleted"
+          ],
+          "required": false,
+          "secondary_opts": [
+            "--no-include-deleted"
+          ],
+          "type": "BOOL"
+        }
+      ],
+      "path": [
+        "background",
+        "list"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "List global background scene records.",
+      "usage": "scenespark background list [--include-deleted/--no-include-deleted]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "background_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "purge",
+      "operation_id": "background_purge",
+      "options": [],
+      "path": [
+        "background",
+        "purge"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Permanently purge a global background scene.",
+      "usage": "scenespark background purge <background-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "background_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "restore",
+      "operation_id": "background_restore",
+      "options": [],
+      "path": [
+        "background",
+        "restore"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Restore a soft-deleted global background scene.",
+      "usage": "scenespark background restore <background-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "background_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "show",
+      "operation_id": "background_show",
+      "options": [],
+      "path": [
+        "background",
+        "show"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show one global background scene.",
+      "usage": "scenespark background show <background-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "background_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "update",
+      "operation_id": "background_update",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "name",
+          "nargs": 1,
+          "opts": [
+            "--name"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "visual_prompt",
+          "nargs": 1,
+          "opts": [
+            "--visual-prompt"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "mood_style_notes",
+          "nargs": 1,
+          "opts": [
+            "--mood-style-notes"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "notes",
+          "nargs": 1,
+          "opts": [
+            "--notes"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "background",
+        "update"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Update a global background scene.",
+      "usage": "scenespark background update <background-id> [--name <NAME>] [--description <DESCRIPTION>] [--visual-prompt <VISUAL-PROMPT>] [--mood-style-notes <MOOD-STYLE-NOTES>] [--notes <NOTES>]"
+    },
+    {
+      "arguments": [],
+      "name": "upload",
+      "operation_id": "background_upload",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "background",
+          "nargs": 1,
+          "opts": [
+            "--background"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "file",
+          "nargs": 1,
+          "opts": [
+            "--file"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "PATH"
+        },
+        {
+          "default": "image",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "resource_type",
+          "nargs": 1,
+          "opts": [
+            "--resource-type"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "label",
+          "nargs": 1,
+          "opts": [
+            "--label"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "tags",
+          "nargs": 1,
+          "opts": [
+            "--tags"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "background",
+        "upload"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Upload a media resource for a global background scene.",
+      "usage": "scenespark background upload --background <BACKGROUND> --file <FILE> [--resource-type <RESOURCE-TYPE>] [--label <LABEL>] [--tags <TAGS>]"
+    },
+    {
+      "arguments": [],
+      "name": "create",
+      "operation_id": "character_create",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "name",
+          "nargs": 1,
+          "opts": [
+            "--name"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "traits",
+          "nargs": 1,
+          "opts": [
+            "--traits"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "visual_prompt",
+          "nargs": 1,
+          "opts": [
+            "--visual-prompt"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "voice_hints",
+          "nargs": 1,
+          "opts": [
+            "--voice-hints"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "notes",
+          "nargs": 1,
+          "opts": [
+            "--notes"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "character",
+        "create"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Create a global character.",
+      "usage": "scenespark character create --name <NAME> [--description <DESCRIPTION>] [--traits <TRAITS>] [--visual-prompt <VISUAL-PROMPT>] [--voice-hints <VOICE-HINTS>] [--notes <NOTES>]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "character_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "delete",
+      "operation_id": "character_delete",
+      "options": [],
+      "path": [
+        "character",
+        "delete"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Soft-delete a global character.",
+      "usage": "scenespark character delete <character-id>"
+    },
+    {
+      "arguments": [],
+      "name": "list",
+      "operation_id": "character_list",
+      "options": [
+        {
+          "default": false,
+          "help": "",
+          "is_bool_flag": true,
+          "is_flag": true,
+          "kind": "option",
+          "name": "include_deleted",
+          "nargs": 1,
+          "opts": [
+            "--include-deleted"
+          ],
+          "required": false,
+          "secondary_opts": [
+            "--no-include-deleted"
+          ],
+          "type": "BOOL"
+        }
+      ],
+      "path": [
+        "character",
+        "list"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "List global character records.",
+      "usage": "scenespark character list [--include-deleted/--no-include-deleted]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "character_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "purge",
+      "operation_id": "character_purge",
+      "options": [],
+      "path": [
+        "character",
+        "purge"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Permanently purge a global character.",
+      "usage": "scenespark character purge <character-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "character_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "restore",
+      "operation_id": "character_restore",
+      "options": [],
+      "path": [
+        "character",
+        "restore"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Restore a soft-deleted global character.",
+      "usage": "scenespark character restore <character-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "character_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "show",
+      "operation_id": "character_show",
+      "options": [],
+      "path": [
+        "character",
+        "show"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show one global character.",
+      "usage": "scenespark character show <character-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "character_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "update",
+      "operation_id": "character_update",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "name",
+          "nargs": 1,
+          "opts": [
+            "--name"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "traits",
+          "nargs": 1,
+          "opts": [
+            "--traits"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "visual_prompt",
+          "nargs": 1,
+          "opts": [
+            "--visual-prompt"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "voice_hints",
+          "nargs": 1,
+          "opts": [
+            "--voice-hints"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "notes",
+          "nargs": 1,
+          "opts": [
+            "--notes"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "character",
+        "update"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Update a global character.",
+      "usage": "scenespark character update <character-id> [--name <NAME>] [--description <DESCRIPTION>] [--traits <TRAITS>] [--visual-prompt <VISUAL-PROMPT>] [--voice-hints <VOICE-HINTS>] [--notes <NOTES>]"
+    },
+    {
+      "arguments": [],
+      "name": "upload",
+      "operation_id": "character_upload",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "character",
+          "nargs": 1,
+          "opts": [
+            "--character"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "file",
+          "nargs": 1,
+          "opts": [
+            "--file"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "PATH"
+        },
+        {
+          "default": "image",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "resource_type",
+          "nargs": 1,
+          "opts": [
+            "--resource-type"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "label",
+          "nargs": 1,
+          "opts": [
+            "--label"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "tags",
+          "nargs": 1,
+          "opts": [
+            "--tags"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "character",
+        "upload"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Upload a media resource for a global character.",
+      "usage": "scenespark character upload --character <CHARACTER> --file <FILE> [--resource-type <RESOURCE-TYPE>] [--label <LABEL>] [--tags <TAGS>]"
+    },
+    {
+      "arguments": [],
+      "name": "config",
+      "operation_id": "config",
+      "options": [],
+      "path": [
+        "config"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show current provider/model setup without exposing API keys.",
+      "usage": "scenespark config"
+    },
+    {
+      "arguments": [],
+      "name": "build-public",
+      "operation_id": "docs_build_public",
+      "options": [
+        {
+          "default": "public/cli",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "output",
+          "nargs": 1,
+          "opts": [
+            "--output",
+            "-o"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "PATH"
+        },
+        {
+          "default": "https://digitalshare.github.io/scenespark/cli",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "public_base_url",
+          "nargs": 1,
+          "opts": [
+            "--public-base-url"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "docs",
+        "build-public"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Build public CLI JSON, Markdown, and agent skill artifacts.",
+      "usage": "scenespark docs build-public [--output <OUTPUT>] [--public-base-url <PUBLIC-BASE-URL>]"
+    },
+    {
+      "arguments": [],
+      "name": "export",
+      "operation_id": "docs_export",
+      "options": [
+        {
+          "default": "json",
+          "help": "One of: json, markdown, skill.",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "format",
+          "nargs": 1,
+          "opts": [
+            "--format",
+            "-f"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "Write output to a file instead of stdout.",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "output",
+          "nargs": 1,
+          "opts": [
+            "--output",
+            "-o"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "PATH"
+        },
+        {
+          "default": "codex",
+          "help": "Agent profile name for --format skill.",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "agent",
+          "nargs": 1,
+          "opts": [
+            "--agent"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "https://digitalshare.github.io/scenespark/cli",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "public_base_url",
+          "nargs": 1,
+          "opts": [
+            "--public-base-url"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "docs",
+        "export"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Export the generated CLI contract as JSON, Markdown, or agent skill text.",
+      "usage": "scenespark docs export [--format <FORMAT>] [--output <OUTPUT>] [--agent <AGENT>] [--public-base-url <PUBLIC-BASE-URL>]"
+    },
+    {
+      "arguments": [],
+      "name": "create",
+      "operation_id": "episode_create",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "series",
+          "nargs": 1,
+          "opts": [
+            "--series"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "title",
+          "nargs": 1,
+          "opts": [
+            "--title"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": 0,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "position",
+          "nargs": 1,
+          "opts": [
+            "--position"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "INT"
+        }
+      ],
+      "path": [
+        "episode",
+        "create"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Create a episode.",
+      "usage": "scenespark episode create --series <SERIES> --title <TITLE> [--description <DESCRIPTION>] [--position <POSITION>]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "episode_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "delete",
+      "operation_id": "episode_delete",
+      "options": [],
+      "path": [
+        "episode",
+        "delete"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Soft-delete a episode.",
+      "usage": "scenespark episode delete <episode-id>"
+    },
+    {
+      "arguments": [],
+      "name": "list",
+      "operation_id": "episode_list",
+      "options": [
+        {
+          "default": false,
+          "help": "",
+          "is_bool_flag": true,
+          "is_flag": true,
+          "kind": "option",
+          "name": "include_deleted",
+          "nargs": 1,
+          "opts": [
+            "--include-deleted"
+          ],
+          "required": false,
+          "secondary_opts": [
+            "--no-include-deleted"
+          ],
+          "type": "BOOL"
+        }
+      ],
+      "path": [
+        "episode",
+        "list"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "List episode records.",
+      "usage": "scenespark episode list [--include-deleted/--no-include-deleted]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "episode_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "purge",
+      "operation_id": "episode_purge",
+      "options": [],
+      "path": [
+        "episode",
+        "purge"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Permanently purge a episode.",
+      "usage": "scenespark episode purge <episode-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "episode_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "restore",
+      "operation_id": "episode_restore",
+      "options": [],
+      "path": [
+        "episode",
+        "restore"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Restore a soft-deleted episode.",
+      "usage": "scenespark episode restore <episode-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "episode_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "show",
+      "operation_id": "episode_show",
+      "options": [],
+      "path": [
+        "episode",
+        "show"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show one episode.",
+      "usage": "scenespark episode show <episode-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "episode_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "update",
+      "operation_id": "episode_update",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "title",
+          "nargs": 1,
+          "opts": [
+            "--title"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "position",
+          "nargs": 1,
+          "opts": [
+            "--position"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "INT"
+        }
+      ],
+      "path": [
+        "episode",
+        "update"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Update a episode.",
+      "usage": "scenespark episode update <episode-id> [--title <TITLE>] [--description <DESCRIPTION>] [--position <POSITION>]"
+    },
+    {
+      "arguments": [],
+      "name": "generate",
+      "operation_id": "generate",
+      "options": [
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "prompt",
+          "nargs": 1,
+          "opts": [
+            "--prompt"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "script",
+          "nargs": 1,
+          "opts": [
+            "--script"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "PATH"
+        },
+        {
+          "default": "short",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "format_target",
+          "nargs": 1,
+          "opts": [
+            "--format"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "generate"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Create a draft project from a prompt or script path.",
+      "usage": "scenespark generate [--prompt <PROMPT>] [--script <SCRIPT>] [--format <FORMAT-TARGET>]"
+    },
+    {
+      "arguments": [],
+      "name": "import-script",
+      "operation_id": "import_script",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "project",
+          "nargs": 1,
+          "opts": [
+            "--project"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "script",
+          "nargs": 1,
+          "opts": [
+            "--script"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "PATH"
+        }
+      ],
+      "path": [
+        "import-script"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Import a script as simple ordered scenes split by blank lines.",
+      "usage": "scenespark import-script --project <PROJECT> --script <SCRIPT>"
+    },
+    {
+      "arguments": [],
+      "name": "init",
+      "operation_id": "init",
+      "options": [],
+      "path": [
+        "init"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Initialize the local scenespark workspace and SQLite database.",
+      "usage": "scenespark init"
+    },
+    {
+      "arguments": [],
+      "name": "create",
+      "operation_id": "project_create",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "title",
+          "nargs": 1,
+          "opts": [
+            "--title",
+            "-t"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "movie",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "mode",
+          "nargs": 1,
+          "opts": [
+            "--mode"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "short",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "format_target",
+          "nargs": 1,
+          "opts": [
+            "--format"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "prompt",
+          "nargs": 1,
+          "opts": [
+            "--prompt"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "script_path",
+          "nargs": 1,
+          "opts": [
+            "--script-path"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "project",
+        "create"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Create a project.",
+      "usage": "scenespark project create --title <TITLE> [--mode <MODE>] [--description <DESCRIPTION>] [--format <FORMAT-TARGET>] [--prompt <PROMPT>] [--script-path <SCRIPT-PATH>]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "project_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "delete",
+      "operation_id": "project_delete",
+      "options": [],
+      "path": [
+        "project",
+        "delete"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Soft-delete a project.",
+      "usage": "scenespark project delete <project-id>"
+    },
+    {
+      "arguments": [],
+      "name": "list",
+      "operation_id": "project_list",
+      "options": [
+        {
+          "default": false,
+          "help": "",
+          "is_bool_flag": true,
+          "is_flag": true,
+          "kind": "option",
+          "name": "include_deleted",
+          "nargs": 1,
+          "opts": [
+            "--include-deleted"
+          ],
+          "required": false,
+          "secondary_opts": [
+            "--no-include-deleted"
+          ],
+          "type": "BOOL"
+        }
+      ],
+      "path": [
+        "project",
+        "list"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "List project records.",
+      "usage": "scenespark project list [--include-deleted/--no-include-deleted]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "project_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "purge",
+      "operation_id": "project_purge",
+      "options": [],
+      "path": [
+        "project",
+        "purge"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Permanently purge a project.",
+      "usage": "scenespark project purge <project-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "project_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "restore",
+      "operation_id": "project_restore",
+      "options": [],
+      "path": [
+        "project",
+        "restore"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Restore a soft-deleted project.",
+      "usage": "scenespark project restore <project-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "project_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "show",
+      "operation_id": "project_show",
+      "options": [],
+      "path": [
+        "project",
+        "show"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show one project.",
+      "usage": "scenespark project show <project-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "project_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "update",
+      "operation_id": "project_update",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "title",
+          "nargs": 1,
+          "opts": [
+            "--title"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "status",
+          "nargs": 1,
+          "opts": [
+            "--status"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "project",
+        "update"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Update a project.",
+      "usage": "scenespark project update <project-id> [--title <TITLE>] [--description <DESCRIPTION>] [--status <STATUS>]"
+    },
+    {
+      "arguments": [],
+      "name": "list",
+      "operation_id": "provider_list",
+      "options": [],
+      "path": [
+        "provider",
+        "list"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "List built-in providers, supported capabilities, and registered models.",
+      "usage": "scenespark provider list"
+    },
+    {
+      "arguments": [],
+      "name": "set",
+      "operation_id": "provider_set",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "capability",
+          "nargs": 1,
+          "opts": [
+            "--capability",
+            "-c"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "provider",
+          "nargs": 1,
+          "opts": [
+            "--provider",
+            "-p"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "model",
+          "nargs": 1,
+          "opts": [
+            "--model",
+            "-m"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "provider",
+        "set"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Select the provider and model for one capability.",
+      "usage": "scenespark provider set --capability <CAPABILITY> --provider <PROVIDER> --model <MODEL>"
+    },
+    {
+      "arguments": [],
+      "name": "set-key",
+      "operation_id": "provider_set_key",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "provider",
+          "nargs": 1,
+          "opts": [
+            "--provider",
+            "-p"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "Omit to enter the key securely.",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "api_key",
+          "nargs": 1,
+          "opts": [
+            "--api-key"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "provider",
+        "set-key"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Write a provider API key to .env without storing it in SQLite.",
+      "usage": "scenespark provider set-key --provider <PROVIDER> [--api-key <API-KEY>]"
+    },
+    {
+      "arguments": [],
+      "name": "show",
+      "operation_id": "provider_show",
+      "options": [],
+      "path": [
+        "provider",
+        "show"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show selected provider/model configuration and API-key status.",
+      "usage": "scenespark provider show"
+    },
+    {
+      "arguments": [],
+      "name": "attach-background",
+      "operation_id": "scene_attach_background",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "scene",
+          "nargs": 1,
+          "opts": [
+            "--scene"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "background",
+          "nargs": 1,
+          "opts": [
+            "--background"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        }
+      ],
+      "path": [
+        "scene",
+        "attach-background"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Attach a background scene to a scene.",
+      "usage": "scenespark scene attach-background --scene <SCENE> --background <BACKGROUND>"
+    },
+    {
+      "arguments": [],
+      "name": "attach-character",
+      "operation_id": "scene_attach_character",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "scene",
+          "nargs": 1,
+          "opts": [
+            "--scene"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "character",
+          "nargs": 1,
+          "opts": [
+            "--character"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        }
+      ],
+      "path": [
+        "scene",
+        "attach-character"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Attach a character to a scene.",
+      "usage": "scenespark scene attach-character --scene <SCENE> --character <CHARACTER>"
+    },
+    {
+      "arguments": [],
+      "name": "create",
+      "operation_id": "scene_create",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "project",
+          "nargs": 1,
+          "opts": [
+            "--project"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "title",
+          "nargs": 1,
+          "opts": [
+            "--title"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "episode",
+          "nargs": 1,
+          "opts": [
+            "--episode"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "prompt",
+          "nargs": 1,
+          "opts": [
+            "--prompt"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": 0,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "position",
+          "nargs": 1,
+          "opts": [
+            "--position"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "INT"
+        }
+      ],
+      "path": [
+        "scene",
+        "create"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Create a scene.",
+      "usage": "scenespark scene create --project <PROJECT> --title <TITLE> [--episode <EPISODE>] [--prompt <PROMPT>] [--position <POSITION>]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "scene_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "delete",
+      "operation_id": "scene_delete",
+      "options": [],
+      "path": [
+        "scene",
+        "delete"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Soft-delete a scene.",
+      "usage": "scenespark scene delete <scene-id>"
+    },
+    {
+      "arguments": [],
+      "name": "list",
+      "operation_id": "scene_list",
+      "options": [
+        {
+          "default": false,
+          "help": "",
+          "is_bool_flag": true,
+          "is_flag": true,
+          "kind": "option",
+          "name": "include_deleted",
+          "nargs": 1,
+          "opts": [
+            "--include-deleted"
+          ],
+          "required": false,
+          "secondary_opts": [
+            "--no-include-deleted"
+          ],
+          "type": "BOOL"
+        }
+      ],
+      "path": [
+        "scene",
+        "list"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "List scene records.",
+      "usage": "scenespark scene list [--include-deleted/--no-include-deleted]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "scene_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "purge",
+      "operation_id": "scene_purge",
+      "options": [],
+      "path": [
+        "scene",
+        "purge"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Permanently purge a scene.",
+      "usage": "scenespark scene purge <scene-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "scene_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "restore",
+      "operation_id": "scene_restore",
+      "options": [],
+      "path": [
+        "scene",
+        "restore"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Restore a soft-deleted scene.",
+      "usage": "scenespark scene restore <scene-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "scene_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "show",
+      "operation_id": "scene_show",
+      "options": [],
+      "path": [
+        "scene",
+        "show"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show one scene.",
+      "usage": "scenespark scene show <scene-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "scene_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "update",
+      "operation_id": "scene_update",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "title",
+          "nargs": 1,
+          "opts": [
+            "--title"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "prompt",
+          "nargs": 1,
+          "opts": [
+            "--prompt"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "narration",
+          "nargs": 1,
+          "opts": [
+            "--narration"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "dialogue",
+          "nargs": 1,
+          "opts": [
+            "--dialogue"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "subtitles",
+          "nargs": 1,
+          "opts": [
+            "--subtitles"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "visual_direction",
+          "nargs": 1,
+          "opts": [
+            "--visual-direction"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "position",
+          "nargs": 1,
+          "opts": [
+            "--position"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "INT"
+        }
+      ],
+      "path": [
+        "scene",
+        "update"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Update a scene.",
+      "usage": "scenespark scene update <scene-id> [--title <TITLE>] [--prompt <PROMPT>] [--narration <NARRATION>] [--dialogue <DIALOGUE>] [--subtitles <SUBTITLES>] [--visual-direction <VISUAL-DIRECTION>] [--position <POSITION>]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "query",
+          "nargs": 1,
+          "required": true,
+          "type": "STRING"
+        }
+      ],
+      "name": "media",
+      "operation_id": "search_media",
+      "options": [
+        {
+          "default": 20,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "limit",
+          "nargs": 1,
+          "opts": [
+            "--limit"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "INT"
+        }
+      ],
+      "path": [
+        "search",
+        "media"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Search indexed media metadata.",
+      "usage": "scenespark search media <query> [--limit <LIMIT>]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "query",
+          "nargs": 1,
+          "required": true,
+          "type": "STRING"
+        }
+      ],
+      "name": "script",
+      "operation_id": "search_script",
+      "options": [
+        {
+          "default": 20,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "limit",
+          "nargs": 1,
+          "opts": [
+            "--limit"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "INT"
+        }
+      ],
+      "path": [
+        "search",
+        "script"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Search indexed script and scene text.",
+      "usage": "scenespark search script <query> [--limit <LIMIT>]"
+    },
+    {
+      "arguments": [],
+      "name": "create",
+      "operation_id": "series_create",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "project",
+          "nargs": 1,
+          "opts": [
+            "--project"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "INT"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "title",
+          "nargs": 1,
+          "opts": [
+            "--title"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "series",
+        "create"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Create a series.",
+      "usage": "scenespark series create --project <PROJECT> --title <TITLE> [--description <DESCRIPTION>]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "series_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "delete",
+      "operation_id": "series_delete",
+      "options": [],
+      "path": [
+        "series",
+        "delete"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Soft-delete a series.",
+      "usage": "scenespark series delete <series-id>"
+    },
+    {
+      "arguments": [],
+      "name": "list",
+      "operation_id": "series_list",
+      "options": [
+        {
+          "default": false,
+          "help": "",
+          "is_bool_flag": true,
+          "is_flag": true,
+          "kind": "option",
+          "name": "include_deleted",
+          "nargs": 1,
+          "opts": [
+            "--include-deleted"
+          ],
+          "required": false,
+          "secondary_opts": [
+            "--no-include-deleted"
+          ],
+          "type": "BOOL"
+        }
+      ],
+      "path": [
+        "series",
+        "list"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "List series records.",
+      "usage": "scenespark series list [--include-deleted/--no-include-deleted]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "series_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "purge",
+      "operation_id": "series_purge",
+      "options": [],
+      "path": [
+        "series",
+        "purge"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Permanently purge a series.",
+      "usage": "scenespark series purge <series-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "series_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "restore",
+      "operation_id": "series_restore",
+      "options": [],
+      "path": [
+        "series",
+        "restore"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Restore a soft-deleted series.",
+      "usage": "scenespark series restore <series-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "series_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "show",
+      "operation_id": "series_show",
+      "options": [],
+      "path": [
+        "series",
+        "show"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show one series.",
+      "usage": "scenespark series show <series-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "series_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "update",
+      "operation_id": "series_update",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "title",
+          "nargs": 1,
+          "opts": [
+            "--title"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "series",
+        "update"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Update a series.",
+      "usage": "scenespark series update <series-id> [--title <TITLE>] [--description <DESCRIPTION>]"
+    },
+    {
+      "arguments": [],
+      "name": "create",
+      "operation_id": "skill_create",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "name",
+          "nargs": 1,
+          "opts": [
+            "--name"
+          ],
+          "required": true,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "general",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "category",
+          "nargs": 1,
+          "opts": [
+            "--category",
+            "-c"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": "",
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "command",
+          "nargs": 1,
+          "opts": [
+            "--command"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": true,
+          "help": "",
+          "is_bool_flag": true,
+          "is_flag": true,
+          "kind": "option",
+          "name": "enabled",
+          "nargs": 1,
+          "opts": [
+            "--enabled"
+          ],
+          "required": false,
+          "secondary_opts": [
+            "--no-enabled"
+          ],
+          "type": "BOOL"
+        }
+      ],
+      "path": [
+        "skill",
+        "create"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Create a reusable generation skill shown in the TUI.",
+      "usage": "scenespark skill create --name <NAME> [--category <CATEGORY>] [--description <DESCRIPTION>] [--command <COMMAND>] [--enabled/--no-enabled]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "skill_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "delete",
+      "operation_id": "skill_delete",
+      "options": [],
+      "path": [
+        "skill",
+        "delete"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Soft-delete a reusable generation skill.",
+      "usage": "scenespark skill delete <skill-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "skill_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "disable",
+      "operation_id": "skill_disable",
+      "options": [],
+      "path": [
+        "skill",
+        "disable"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Disable a skill in the TUI.",
+      "usage": "scenespark skill disable <skill-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "skill_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "enable",
+      "operation_id": "skill_enable",
+      "options": [],
+      "path": [
+        "skill",
+        "enable"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Enable a skill in the TUI.",
+      "usage": "scenespark skill enable <skill-id>"
+    },
+    {
+      "arguments": [],
+      "name": "list",
+      "operation_id": "skill_list",
+      "options": [
+        {
+          "default": false,
+          "help": "",
+          "is_bool_flag": true,
+          "is_flag": true,
+          "kind": "option",
+          "name": "include_deleted",
+          "nargs": 1,
+          "opts": [
+            "--include-deleted"
+          ],
+          "required": false,
+          "secondary_opts": [
+            "--no-include-deleted"
+          ],
+          "type": "BOOL"
+        }
+      ],
+      "path": [
+        "skill",
+        "list"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "List reusable generation skills.",
+      "usage": "scenespark skill list [--include-deleted/--no-include-deleted]"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "skill_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "purge",
+      "operation_id": "skill_purge",
+      "options": [],
+      "path": [
+        "skill",
+        "purge"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Permanently purge a reusable generation skill.",
+      "usage": "scenespark skill purge <skill-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "skill_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "restore",
+      "operation_id": "skill_restore",
+      "options": [],
+      "path": [
+        "skill",
+        "restore"
+      ],
+      "returns": {
+        "stdout": "Plain-text status message."
+      },
+      "summary": "Restore a soft-deleted reusable generation skill.",
+      "usage": "scenespark skill restore <skill-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "skill_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "show",
+      "operation_id": "skill_show",
+      "options": [],
+      "path": [
+        "skill",
+        "show"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Show one reusable generation skill.",
+      "usage": "scenespark skill show <skill-id>"
+    },
+    {
+      "arguments": [
+        {
+          "kind": "argument",
+          "name": "skill_id",
+          "nargs": 1,
+          "required": true,
+          "type": "INT"
+        }
+      ],
+      "name": "update",
+      "operation_id": "skill_update",
+      "options": [
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "name",
+          "nargs": 1,
+          "opts": [
+            "--name"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "category",
+          "nargs": 1,
+          "opts": [
+            "--category"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "description",
+          "nargs": 1,
+          "opts": [
+            "--description"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        },
+        {
+          "default": null,
+          "help": "",
+          "is_bool_flag": false,
+          "is_flag": false,
+          "kind": "option",
+          "name": "command",
+          "nargs": 1,
+          "opts": [
+            "--command"
+          ],
+          "required": false,
+          "secondary_opts": [],
+          "type": "STRING"
+        }
+      ],
+      "path": [
+        "skill",
+        "update"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Update a reusable generation skill.",
+      "usage": "scenespark skill update <skill-id> [--name <NAME>] [--category <CATEGORY>] [--description <DESCRIPTION>] [--command <COMMAND>]"
+    },
+    {
+      "arguments": [],
+      "name": "tui",
+      "operation_id": "tui",
+      "options": [],
+      "path": [
+        "tui"
+      ],
+      "returns": {
+        "stdout": "JSON or plain-text command output. See command help for details."
+      },
+      "summary": "Open the terminal studio dashboard and skill manager.",
+      "usage": "scenespark tui"
+    }
+  ],
+  "environment": [
+    {
+      "description": "Optional workspace directory. Defaults to .scenespark.",
+      "name": "SCENESPARK_WORKSPACE"
+    },
+    {
+      "description": "Optional SQLite database path. Defaults to <workspace>/scenespark.sqlite.",
+      "name": "SCENESPARK_DB"
+    }
+  ],
+  "executable": "scenespark",
+  "output_contract": {
+    "secrets": "API keys are read from or written to .env and are never emitted by status commands.",
+    "structured": "Most data-returning commands print JSON to stdout."
+  },
+  "package": "scenespark",
+  "schema_version": "1.0",
+  "summary": "scenespark local-first video generation studio.",
+  "version": "0.1.0"
+}
