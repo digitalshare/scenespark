@@ -48,6 +48,7 @@ CLI_COMMANDS = {
     "character": ("create", "list", "show", "update", "delete", "restore", "purge", "upload"),
     "background": ("create", "list", "show", "update", "delete", "restore", "purge", "upload"),
     "skill": ("create", "list", "show", "update", "enable", "disable", "delete", "restore", "purge"),
+    "docs": ("export", "build-public"),
     "generate": (),
     "import-script": (),
     "search": ("media", "script"),

@@ -7,6 +7,14 @@ from typing import Optional
 import typer
 
 from scenespark.cli.tui import run_tui
+from scenespark.cli.docs import (
+    DEFAULT_PUBLIC_BASE_URL,
+    build_cli_manifest,
+    build_public_cli_docs,
+    render_cli_markdown,
+    render_manifest_json,
+    render_skill_markdown,
+)
 from scenespark.core.db import init_db
 from scenespark.core.providers import (
     get_provider_configs,
@@ -27,6 +35,7 @@ character_app = typer.Typer(help="Global character commands.")
 background_app = typer.Typer(help="Global background scene commands.")
 search_app = typer.Typer(help="Global search commands.")
 skill_app = typer.Typer(help="Reusable generation skill commands.")
+docs_app = typer.Typer(help="Generated CLI contract and public documentation commands.")
 
 app.add_typer(provider_app, name="provider")
 app.add_typer(project_app, name="project")
@@ -37,10 +46,20 @@ app.add_typer(character_app, name="character")
 app.add_typer(background_app, name="background")
 app.add_typer(search_app, name="search")
 app.add_typer(skill_app, name="skill")
+app.add_typer(docs_app, name="docs")
 
 
 def echo_json(value) -> None:
     typer.echo(json.dumps(value, indent=2, default=str))
+
+
+def echo_or_write(text: str, output: Optional[Path]) -> None:
+    if output is None:
+        typer.echo(text, nl=False)
+        return
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(text, encoding="utf-8")
+    typer.echo(f"Wrote {output}")
 
 
 @app.command()
@@ -60,6 +79,38 @@ def config() -> None:
 def tui() -> None:
     """Open the terminal studio dashboard and skill manager."""
     run_tui()
+
+
+@docs_app.command("export")
+def docs_export(
+    format: str = typer.Option("json", "--format", "-f", help="One of: json, markdown, skill."),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Write output to a file instead of stdout."),
+    agent: str = typer.Option("codex", "--agent", help="Agent profile name for --format skill."),
+    public_base_url: str = typer.Option(DEFAULT_PUBLIC_BASE_URL, "--public-base-url"),
+) -> None:
+    """Export the generated CLI contract as JSON, Markdown, or agent skill text."""
+    manifest = build_cli_manifest(app)
+    manifest_url = f"{public_base_url.rstrip('/')}/latest.json"
+    if format == "json":
+        text = render_manifest_json(manifest)
+    elif format in {"markdown", "md"}:
+        text = render_cli_markdown(manifest, manifest_url)
+    elif format == "skill":
+        text = render_skill_markdown(manifest, agent, manifest_url)
+    else:
+        raise typer.BadParameter("format must be one of: json, markdown, skill")
+    echo_or_write(text, output)
+
+
+@docs_app.command("build-public")
+def docs_build_public(
+    output: Path = typer.Option(Path("public/cli"), "--output", "-o"),
+    public_base_url: str = typer.Option(DEFAULT_PUBLIC_BASE_URL, "--public-base-url"),
+) -> None:
+    """Build public CLI JSON, Markdown, and agent skill artifacts."""
+    written = build_public_cli_docs(app, output, public_base_url)
+    for path in written:
+        typer.echo(f"Wrote {path}")
 
 
 @provider_app.command("list")
